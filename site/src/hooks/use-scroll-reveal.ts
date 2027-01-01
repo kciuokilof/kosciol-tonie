@@ -1,53 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 
 /**
- * Returns a ref + visible boolean that flips to true once the element
- * scrolls into view (one-shot — never resets).
+ * Previously a scroll-triggered fade-in. The IntersectionObserver reveal left
+ * tall sections (Ogłoszenia, Kolęda) stuck at opacity:0 on short mobile
+ * viewports — the section never reached the visibility threshold, so content
+ * rendered as an empty white box. The reveal animation has been removed:
+ * content is always visible. The hook keeps the same API (ref + visible) so
+ * existing components need no changes.
  */
-export function useScrollReveal(threshold = 0.2) {
+export function useScrollReveal(_threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, visible };
+  return { ref, visible: true };
 }
 
 /**
- * Builds inline CSSProperties for a fadeUp + optional scale reveal.
+ * No-op styling — reveal animation removed. Content always renders fully
+ * visible with no opacity/transform/transition. Arguments are accepted for
+ * backwards compatibility but ignored.
  */
 export function revealStyle(
-  visible: boolean,
-  delayMs: number,
-  options?: { translateY?: number; scale?: boolean; duration?: number },
+  _visible: boolean,
+  _delayMs: number,
+  _options?: { translateY?: number; scale?: boolean; duration?: number },
 ): CSSProperties {
-  const y = options?.translateY ?? 16;
-  const duration = options?.duration ?? 500;
-  const scale = options?.scale ?? false;
-
-  return {
-    opacity: visible ? 1 : 0,
-    transform: visible
-      ? "translateY(0) scale(1)"
-      : `translateY(${y}px)${scale ? " scale(0.95)" : ""}`,
-    transition: `opacity ${duration}ms ease-out ${delayMs}ms, transform ${duration}ms ease-out ${delayMs}ms`,
-  };
+  return {};
 }
