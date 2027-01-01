@@ -8,8 +8,8 @@ const links = [
   { href: "#msze-swiete", label: "Msze Święte" },
   { href: "#historia", label: "Historia" },
   { href: "#duszpasterze", label: "Duszpasterze" },
-  { href: "#sakramenty", label: "Sakramenty" },
   { href: "#ogloszenia", label: "Ogłoszenia" },
+  { href: "#koleda", label: "Kolęda" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
