@@ -166,9 +166,13 @@ export async function getMassTimes(): Promise<{
 /**
  * Sheet "Ogłoszenia" expected format:
  *   Row 1: header (ignored)
- *   Col A: data (e.g. "Niedziela, 18 maja 2025")
- *   Col B: tytuł (e.g. "Ogłoszenia parafialne")
- *   Col C: treść (one announcement point per row with same date)
+ *   Col A: data / podtytuł (optional, e.g. "Niedziela, 18 maja 2025")
+ *   Col B: nazwa sekcji (e.g. "Ogłoszenia parafialne", "Ogłoszenia stałe")
+ *   Col C: treść (one announcement point per row)
+ *
+ * Rows are grouped into separate sections by their title (Col B), so any
+ * number of named sections defined in the sheet render as their own block,
+ * in sheet order. The date (Col A) is optional and shown only when present.
  */
 export async function getAnnouncements(): Promise<Announcement[]> {
   const rows = await fetchSheet("Ogłoszenia");
@@ -178,16 +182,19 @@ export async function getAnnouncements(): Promise<Announcement[]> {
 
   for (const row of rows.slice(1)) {
     const date = row[0] ?? "";
-    const title = row[1] ?? "Ogłoszenia parafialne";
+    const title = row[1] || "Ogłoszenia parafialne";
     const item = row[2] ?? "";
 
-    if (!date || !item) continue;
+    if (!item) continue;
 
-    const key = date;
+    const key = title;
     if (!map.has(key)) {
       map.set(key, { date, title, items: [] });
     }
-    map.get(key)!.items.push(item);
+    const section = map.get(key)!;
+    // Keep the first non-empty date seen for this section.
+    if (!section.date && date) section.date = date;
+    section.items.push(item);
   }
 
   const result = Array.from(map.values());

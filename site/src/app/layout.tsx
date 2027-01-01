@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "parafia św. Stanisława",
     "Kraków-Tonie",
     "msze święte Tonie",
-    "sakramenty Tonie",
+    "kolęda Tonie",
     "Maciejkowa 3 Kraków",
   ],
   robots: { index: true, follow: true },

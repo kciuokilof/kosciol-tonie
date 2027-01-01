@@ -4,8 +4,8 @@ import { About } from "@/components/about";
 import { MassSchedule } from "@/components/mass-schedule";
 import { History } from "@/components/history";
 import { Priests } from "@/components/priests";
-import { Sacraments } from "@/components/sacraments";
 import { Announcements } from "@/components/announcements";
+import { Koleda } from "@/components/koleda";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { StructuredData } from "@/components/structured-data";
@@ -39,8 +39,8 @@ export default async function Home() {
         />
         <History />
         <Priests />
-        <Sacraments />
         <Announcements announcements={announcements} buildDate={buildDate} />
+        <Koleda />
         <Contact contact={contactInfo} />
       </main>
       <Footer />

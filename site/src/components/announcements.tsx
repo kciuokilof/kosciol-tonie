@@ -36,10 +36,12 @@ export function Announcements({ announcements, buildDate }: AnnouncementsProps) 
               className="rounded-xl border border-navy-100 bg-white p-8 shadow-sm"
               style={revealStyle(visible, 200)}
             >
-              <div className="mb-4 flex items-center gap-2 text-sm text-navy-500">
-                <CalendarDays className="size-4" />
-                <span>{a.date}</span>
-              </div>
+              {a.date && (
+                <div className="mb-4 flex items-center gap-2 text-sm text-navy-500">
+                  <CalendarDays className="size-4" />
+                  <span>{a.date}</span>
+                </div>
+              )}
               <h3 className="font-serif text-xl font-semibold text-navy-800">
                 {a.title}
               </h3>
